@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result Generator (Single File)</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 600px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 25px;
+        }
+
+        .input-section, .result-output, .paper-inputs > div {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .paper-input-group label {
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="number"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: calc(50% - 15px);
+            margin-right: 10px;
+        }
+
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #1e7e34;
+        }
+
+        #calculateBtn {
+            background-color: #007bff;
+        }
+        
+        #calculateBtn:hover {
+            background-color: #0056b3;
+        }
+
+        .result-output {
+            margin-top: 30px;
+            background-color: #e9f7ee;
+            border-color: #28a745;
+        }
+
+        .result-output p {
+            font-size: 1.1em;
+            margin: 8px 0;
+        }
+
+        #grade {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #dc3545; /* Default Grade color */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Student Result Generator</h1>
+
+        <div class="input-section">
+            <label for="numPapers">Class mein kitne papers hain?</label>
+            <input type="number" id="numPapers" min="1" value="1">
+            <button onclick="generateFields()">Fields banaein</button>
+        </div>
+
+        <div id="paperInputs" class="paper-inputs">
+            </div>
+
+        <button onclick="calculateResult()" id="calculateBtn" style="display:none;">Result Nikalein</button>
+
+        <div id="resultOutput" class="result-output">
+            <h2>📊 Nateeja (Result)</h2>
+            <p><strong>Total Marks:</strong> <span id="totalMarks">0</span></p>
+            <p><strong>Obtained Marks:</strong> <span id="obtainedMarks">0</span></p>
+            <p><strong>Percentage:</strong> <span id="percentage">0.00%</span></p>
+            <p><strong>Grade:</strong> <span id="grade">N/A</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Function jo Percentage ke hisaab se Grade degi
+        function getGrade(percentage) {
+            if (percentage >= 90) {
+                return 'A* (Excellent)';
+            } else if (percentage >= 80) {
+                return 'A (Very Good)';
+            } else if (percentage >= 70) {
+                return 'B (Good)';
+            } else if (percentage >= 60) {
+                return 'C (Satisfactory)';
+            } else if (percentage >= 50) {
+                return 'D (Pass)';
+            } else {
+                return 'F (Fail)';
+            }
+        }
+        
+        // Function jo Papers ki tadad ke mutabiq input fields banayegi
+        function generateFields() {
+            const numPapers = document.getElementById('numPapers').value;
+            const paperInputsDiv = document.getElementById('paperInputs');
+            paperInputsDiv.innerHTML = ''; // Pehle se maujood fields ko hatao
+
+            if (numPapers < 1) {
+                alert("Papers ki tadad kam az kam 1 honi chahiye.");
+                return;
+            }
+
+            for (let i = 1; i <= numPapers; i++) {
+                const div = document.createElement('div');
+                div.classList.add('paper-input-group');
+                div.innerHTML = `
+                    <h4>Paper ${i}</h4>
+                    <label>Total Marks (Out of):</label>
+                    <input type="number" id="total${i}" min="1" placeholder="Max Marks" value="100">
+                    
+                    <label>Student's Marks:</label>
+                    <input type="number" id="obtained${i}" min="0" placeholder="Marks Obtained">
+                `;
+                paperInputsDiv.appendChild(div);
+            }
+            
+            // Calculate button ko dikhao
+            document.getElementById('calculateBtn').style.display = 'block';
+        }
+
+        // Function jo result ki calculation karegi
+        function calculateResult() {
+            const numPapers = document.getElementById('numPapers').value;
+            let grandTotal = 0;
+            let totalObtained = 0;
+
+            for (let i = 1; i <= numPapers; i++) {
+                // Input fields se values lo
+                const totalMarksInput = document.getElementById(`total${i}`);
+                const obtainedMarksInput = document.getElementById(`obtained${i}`);
+                
+                const totalMarks = parseFloat(totalMarksInput.value) || 0;
+                const obtainedMarks = parseFloat(obtainedMarksInput.value) || 0;
+                
+                // Input fields highlight karne ke liye pehle class remove karen
+                totalMarksInput.classList.remove('error-input');
+                obtainedMarksInput.classList.remove('error-input');
+
+                // Validation: Ensure obtained marks aren't more than total marks
+                if (obtainedMarks > totalMarks) {
+                    alert(`Ghalti (Error): Paper ${i} mein student ke marks ( ${obtainedMarks} ) total marks ( ${totalMarks} ) se zyada hain. Kripya theek karein.`);
+                    obtainedMarksInput.classList.add('error-input');
+                    return; // Calculation rok do
+                }
+                
+                // Validation: Ensure total marks is a valid number
+                if (totalMarks <= 0) {
+                    alert(`Ghalti (Error): Paper ${i} ke Total Marks 0 se zyada hone chahiye.`);
+                    totalMarksInput.classList.add('error-input');
+                    return; // Calculation rok do
+                }
+
+                grandTotal += totalMarks;
+                totalObtained += obtainedMarks;
+            }
+
+            // Calculation
+            const percentage = (grandTotal > 0) ? (totalObtained / grandTotal) * 100 : 0;
+            const grade = getGrade(percentage);
+
+            // Results ko HTML mein dikhao
+            document.getElementById('totalMarks').textContent = grandTotal;
+            document.getElementById('obtainedMarks').textContent = totalObtained;
+            document.getElementById('percentage').textContent = `${percentage.toFixed(2)}%`;
+            document.getElementById('grade').textContent = grade;
+        }
+
+        // System load hone par ek default field banao
+        document.addEventListener('DOMContentLoaded', generateFields);
+    </script>
+</body>
+</html>

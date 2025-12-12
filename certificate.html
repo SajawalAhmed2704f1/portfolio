@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate - Sajawal Ahmed</title>
+    <link rel="shortcut icon" href="Images/favicon-32x32.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Cagliostro&family=Faculty+Glyphic&family=Knewave&displaswap"  rel="stylesheet">
+    <link rel="stylesheet" href="style.bundel.min.css">
+</head>
+
+<body>
+    <div class="bubbles">
+        <span style="--i:12;"></span>
+        <span style="--i:15;"></span>
+        <span style="--i:20;"></span>
+        <span style="--i:13;"></span>
+        <span style="--i:15;"></span>
+        <span style="--i:30;"></span>
+        <span style="--i:15;"></span>
+        <span style="--i:12;"></span>
+        <span style="--i:24;"></span>
+    </div>
+    <div class="mouse-cursor"></div>
+    <div class="mouse-cursor2"></div>
+    <nav>
+        <div class="brand"><img src="Images/loogo.png" alt="logo">SAJAWAL AHMED</div>
+        <div class="nav-list">
+            <a href="index.html">Home</a>
+            <a href="index.html#skill-section">Skills</a>
+            <a href="index.html#aboutsection">About</a>
+            <a href="index.html#service-section">Services</a>
+            <a href="index.html#project-section">Projects</a>
+            <a href="index.html#contact-section">Contact</a>
+        </div>
+        <div class="nav-btn">
+            <a href="resume.html" class="move_effect">Resume</a>
+        </div>
+        <div class="toogle-btn" id="toogle"></div>
+        <div class="small-nav">
+            <ul class="small-nav-list">
+                <a href="index.html">Home</a>
+                <a href="index.html#skill-section">Skills</a>
+                <a href="index.html#aboutsection">About</a>
+                <a href="index.html#service-section">Services</a>
+                <a href="index.html#project-section">Projects</a>
+                <a href="index.html#contact-section">Contact</a>
+                <a href="resume.html">Resume</a>
+            </ul>
+        </div>
+    </nav>
+
+
+    <div class="modal" id="imageModal">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <img id="modalImage" src="" alt="Certificate">
+    </div>
+    <div class="certificate-section">
+        <h2 class="Section_heading">My <span>Certificates</span></h2>
+        <p class="Section_para">These certificates represent my dedication to learning and professional growth. Each one
+            reflects the skills and knowledge I’ve gained throughout my development journey.</p>
+
+        <div class="certificate-container">
+            <div class="certificate-card">
+                <div class="image-card"><img src="Images/SOM.jpg" alt="Student  Of the Month" onclick="openmodal(this)"></div>
+                <div class="text-body">
+                    <h3>SOM – Aptech Learning</h3>
+                    <p>Awarded for outstanding performance, dedication, and excellence in academics and projects.</p>
+                </div>
+            </div>
+
+             <div class="certificate-card">
+                <div class="image-card"><img src="Images/FA.jpg" alt="Full Attendance" onclick="openmodal(this)"></div>
+                <div class="text-body">
+                    <h3>Full Attendance ( Aptech )</h3>
+                    <p>Awarded for maintaining 100% attendance, showcasing dedication, consistency, and commitment to learning.</p>
+                </div>
+            </div>
+
+            <div class="certificate-card">
+                <div class="image-card"><img src="Images/PS.jpg" alt="Performance Statment" onclick="openmodal(this)"></div>
+                <div class="text-body">
+                    <h3>Performance Statment (Aptech)</h3>
+                    <p>Awarded for First Semester Result (ACCP Prime-Term 1).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="footer">
+        <footer>
+            <h1>Sajawal Ahmed</h1>
+            <div class="rolll">
+                <p>Full Stack Web Developer</p> <span>|</span>
+                <p> Creative Website Designer </p><span>|</span>
+                <p> Problem Solving Web Applications</p>
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 30px; margin-bottom: 20px;">
+                <div class="f-icon"><a href="https://wa.me/03442473744" target="_blank"><img src="Images/whatsapp.png"
+                            alt="" width="30px"></a></div>
+                <div class="f-icon"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=sajawalahmed2704f1@gmail.com"
+                        target="_blank"><img src="Images/gmail.png" alt="" width="30px"></a></div>
+                <div class="f-icon"><a href="https://github.com/SajawalAhmed2704f1" target="_blank"><img
+                            src="Images/github.png" alt="" width="30px"></a></div>
+                <div class="f-icon"><a href="https://linkedin.com/in/sajawal-ahmed-008785362" target="_blank"><img
+                            src="Images/linkedin.png" alt="" width="30px"></a></div>
+                <div class="f-icon"><a href="https://maps.app.goo.gl/vQtiTx6aDiwAfvyh9" target="_blank"><img
+                            src="Images/location.png" alt="" width="30px"></a></div>
+            </div>
+            <div class="footer-nav">
+                <a href="index.html" style="text-decoration: none;">Home</a>
+                <a href="index.html#skill-section" style="text-decoration: none;">Skill</a>
+                <a href="index.html#aboutsection" style="text-decoration: none;">About</a>
+                <a href="index.html#service-section" style="text-decoration: none;">Services</a>
+                <a href="index.html#project-section" style="text-decoration: none;">Projects</a>
+                <a href="index.html#contact-section" style="text-decoration: none;">Contact</a>
+            </div>
+            <p>© 2025 Sajawal Ahmed. All Rights Reserved.</p>
+        </footer>
+    </section>
+
+
+    <script>
+        const cursor1 = document.querySelector(".mouse-cursor");
+        const cursor2 = document.querySelector(".mouse-cursor2");
+
+        document.addEventListener("mousemove", (e) => {
+            cursor1.style.left = e.clientX + "px";
+            cursor1.style.top = e.clientY + "px";
+            cursor2.style.left = e.clientX + "px";
+            cursor2.style.top = e.clientY + "px";
+        });
+
+        const modal = document.getElementById('imageModal')
+        const modalImage = document.getElementById('modalImage')
+        function closeModal() {
+            modal.style.display = "none"
+        }
+
+        function openmodal(image) {
+            modal.style.display = "flex"
+            modalImage.setAttribute("src", image.src)
+        }
+
+        const small_nav = document.querySelectorAll(".small-nav");
+        const toggle_btn = document.getElementById("toogle")
+        toggle_btn.addEventListener('click', () => {
+            if (small_nav[0].style.height == "300px") {
+                small_nav[0].style.height = "0px"
+            } else {
+                small_nav[0].style.height = "300px"
+            }
+        })
+    </script>
+
+
+</body>
+
+</html>
